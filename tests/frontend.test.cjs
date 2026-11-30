@@ -159,7 +159,8 @@ test("fly on load", async () => {
 });
 
 const CAST = {
-  dragons: ["shadow", "spike", "ember", "moon"],
+  dragons: ["shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
+    "hatchling", "rainweaver"],
   christmas: ["sleigh", "reindeer", "elf", "xmasdragon"],
   australianchristmas: ["kangaroos", "surfing", "cricket", "aircon", "coolreindeer", "floatie", "xmasdragon"],
   halloween: ["witch", "bats", "ghost", "skeleton", "pumpkin"],

@@ -2,9 +2,9 @@
 
 Every 15 minutes a dragon swoops across your Home Assistant dashboard. Or, with a theme, Santa's sleigh, a surfing Santa, fireworks, a lion dance, a duck with an umbrella when it rains, or balloons on your birthday. It stays on screen for 5 seconds (configurable up to 10), flies over everything, and doesn't change anything on the dashboard underneath it.
 
-![The four dragons](docs/dragons.png)
+![The eleven dragons](docs/dragons.png)
 
-The dragons are original artwork inspired by the films *How to Train Your Dragon*: big wings, big eyes, a cheeky blast of fire or plasma halfway across.
+The dragons are original artwork inspired by the films *How to Train Your Dragon* and other children's films with dragons: big wings, big eyes, a cheeky blast of fire or plasma halfway across.
 
 | Dragon | Style | Breath |
 | --- | --- | --- |
@@ -12,6 +12,13 @@ The dragons are original artwork inspired by the films *How to Train Your Dragon
 | Spike Tail (`spike`) | Blue, horned crown, spiked tail | White-hot blast |
 | Ember Horn (`ember`) | Red, curved horns, spiny back | Flame |
 | Moon Glider (`moon`) | Pale and glowing, ice-blue eyes | Blue-white plasma |
+| Boulder Belly (`boulder`) | Chubby and rock-skinned, tiny buzzing wings, club tail | Lava blob |
+| Twin Snout (`twinsnout`) | Two heads on one body | Gas from one head, a spark from the other |
+| Four Wing (`fourwing`) | Four wings, owl-like feathered crest | Flame |
+| Spark Storm (`sparkstorm`) | Dark purple with crackling electric stripes | Lightning |
+| Shimmer Scale (`shimmer`) | Chameleon: keeps changing colour and fades almost invisible mid-flight | Glowing acid |
+| Hatchling (`hatchling`) | A baby still half in its eggshell, flapping frantically | A hiccup of smoke |
+| Rain Weaver (`rainweaver`) | Wingless water dragon that swims through the sky, flowing lavender mane | None, it just glides |
 
 ## Themes
 
@@ -141,7 +148,7 @@ The add-on installs the dragon, then stops. **Seeing "stopped" afterwards is nor
 | `duration_seconds` | `5` | Seconds each visit lasts (1 to 10). |
 | `theme` | `dragons` | Any theme above, or `auto` (follows the calendar). |
 | `unicorn_chance` | `5` | Percent chance (0 to 25) that a unicorn flies by instead of the usual visitor, in every theme. `0` turns it off. |
-| `dragon` | `random` | Optional, hidden under **Show unused optional configuration options**. Picks one dragon for the `dragons` theme (and `auto` outside the holidays): `random`, `shadow`, `spike`, `ember` or `moon`. |
+| `dragon` | `random` | Optional, hidden under **Show unused optional configuration options**. Picks one dragon for the `dragons` theme (and `auto` outside the holidays): `random` or any dragon key from the table at the top. |
 | `size` | `medium` | `small`, `medium`, `large` or `extralarge`. |
 | `dashboards_only` | `true` | Only show visitors on dashboards, not on Settings or other pages. |
 | `fly_on_load` | `false` | Also send a visitor a few seconds after a dashboard opens. Handy for testing. |

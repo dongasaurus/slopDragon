@@ -20,7 +20,7 @@ If the log says the `www` folder was just created, restart Home Assistant once, 
 | `duration_seconds` | `5` | Seconds each visit lasts (1 to 10). |
 | `theme` | `dragons` | Any theme below, or `auto`. |
 | `unicorn_chance` | `5` | Percent chance (0 to 25) that a unicorn flies by instead of the usual visitor, in every theme. `0` turns it off. |
-| `dragon` | `random` | Optional, hidden under **Show unused optional configuration options**. Picks one dragon for the `dragons` theme (and `auto` outside the holidays): `random`, `shadow` (Shadow Wing), `spike` (Spike Tail), `ember` (Ember Horn) or `moon` (Moon Glider). |
+| `dragon` | `random` | Optional, hidden under **Show unused optional configuration options**. Picks one dragon for the `dragons` theme (and `auto` outside the holidays): `random`, `shadow` (Shadow Wing), `spike` (Spike Tail), `ember` (Ember Horn), `moon` (Moon Glider), `boulder` (Boulder Belly), `twinsnout` (Twin Snout), `fourwing` (Four Wing), `sparkstorm` (Spark Storm), `shimmer` (Shimmer Scale), `hatchling` (Hatchling) or `rainweaver` (Rain Weaver). |
 | `size` | `medium` | `small`, `medium`, `large` or `extralarge`. |
 | `dashboards_only` | `true` | Only show visitors on dashboards, not on Settings or other pages. |
 | `fly_on_load` | `false` | Also send a visitor a few seconds after a dashboard opens. |
@@ -34,7 +34,7 @@ After changing options, start the add-on again and refresh your dashboards.
 
 | Theme | Who shows up |
 | --- | --- |
-| `dragons` | Four original dragons inspired by *How to Train Your Dragon*. |
+| `dragons` | Eleven original dragons inspired by *How to Train Your Dragon* and other children's films. |
 | `christmas` | Santa's sleigh and reindeer, a flying reindeer, a dragon in a Santa hat, an elf walking along the bottom with a present. |
 | `australianchristmas` | Santa's sleigh pulled by kangaroos, Santa surfing, Santa playing cricket, Santa cooling off in front of the air conditioner, a reindeer with a fan, Santa on a flamingo pool floatie, a dragon in a Santa hat. |
 | `halloween` | A witch on a broomstick, a swarm of bats, a ghost, a skeleton walking and a jack-o'-lantern hopping along the bottom. |

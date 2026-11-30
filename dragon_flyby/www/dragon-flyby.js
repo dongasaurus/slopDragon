@@ -21,7 +21,7 @@
  *               minecraft | weather | newyear | lunarnewyear | valentines |
  *               stpatricks | diadelosmuertos | diwali | eid | birthdays |
  *               auto                                          (default dragons)
- *   dragon      random | shadow | spike | ember | moon        (default random)
+ *   dragon      random or one dragon (see DRAGONS)            (default random)
  *   unicorn     % chance a unicorn comes instead, 0 to 25     (default 5)
  *   size        small | medium | large | extralarge           (default medium)
  *   weather     weather entity for the weather theme, or auto (default auto)
@@ -42,7 +42,7 @@
  *   dragonFlyby.holiday()         - which holiday auto would pick today
  */
 
-const VERSION = "1.7.0";
+const VERSION = "1.8.0";
 const DEFAULT_DURATION_S = 5;
 const MAX_DURATION_S = 10;
 const SIZES = { small: 170, medium: 250, large: 350, extralarge: 480 };
@@ -95,6 +95,67 @@ const DRAGONS = {
     eye: "#4db1ff", pupil: "#0c2135",
     head: "ears", ridge: "none", glow: "rgba(150, 205, 255, 0.75)",
     blast: { kind: "ball", core: "#ffffff", mid: "#d2ebff", outer: "#5cb7ff" },
+  },
+  // Chubby, rock-skinned bruiser with tiny buzzing wings and a club tail.
+  boulder: {
+    name: "Boulder Belly", art: boulderSvg, vb: [0, -30, 260, 200], scale: 0.9, cycle: 0.3, tilt: 12,
+    body: "#8d6e4a", shade: "#5f4a31", belly: "#c9a66b", line: "#3e2f1e",
+    wing: "#a1835c", wingFar: "#6d5438", bone: "#5f4a31", accent: "#5f4a31",
+    eye: "#ffd54f", pupil: "#2b1d0e",
+    blast: { kind: "lava", core: "#fff59d", mid: "#ff9800", outer: "#e65100" },
+  },
+  // Two heads, one body: one breathes gas, the other lights it.
+  twinsnout: {
+    name: "Twin Snout",
+    body: "#5f9e3c", shade: "#3d6b25", belly: "#e3c95a", line: "#2f5420",
+    wing: "#79b553", wingFar: "#46752d", bone: "#e3c95a", accent: "#e3b448",
+    eye: "#f5d33f", pupil: "#1c2a10",
+    head: "horns", ridge: "spines", heads: 2,
+    blast: { kind: "gas", core: "#f1ffd1", mid: "#c5e1a5", outer: "#9ccc65" },
+    blast2: { kind: "spark", core: "#fffde7", mid: "#ffd54f", outer: "#ff9800" },
+  },
+  // Owl-faced with a feathery crest and four wings.
+  fourwing: {
+    name: "Four Wing",
+    body: "#b5652a", shade: "#7d421a", belly: "#f2dcb3", line: "#5a2f12",
+    wing: "#d38a3f", wingFar: "#8f5222", bone: "#f2dcb3", accent: "#5a3214",
+    eye: "#ffcc33", pupil: "#1b0d07",
+    head: "crest", ridge: "plates", wings: 4,
+    blast: { kind: "flame", core: "#fff3c4", mid: "#ffb74d", outer: "#f4511e" },
+  },
+  // Storm dragon with crackling stripes that spits lightning.
+  sparkstorm: {
+    name: "Spark Storm",
+    body: "#3b2a5c", shade: "#24183a", belly: "#54447a", line: "#7e6bb0",
+    wing: "#4a3670", wingFar: "#2a1d44", bone: "#80d8ff", accent: "#80d8ff",
+    eye: "#80d8ff", pupil: "#0d1b2a",
+    head: "horns", ridge: "spines", stripes: true, glow: "rgba(128, 216, 255, 0.55)",
+    blast: { kind: "bolt", core: "#ffffff", mid: "#b3e5fc", outer: "#40c4ff" },
+  },
+  // Chameleon dragon: keeps changing colour and fades out mid-flight.
+  shimmer: {
+    name: "Shimmer Scale",
+    body: "#3fa796", shade: "#2a7166", belly: "#d4ebb0", line: "#1f5a51",
+    wing: "#5cc1b0", wingFar: "#2f7d70", bone: "#d4ebb0", accent: "#e6f5a8",
+    eye: "#ff7043", pupil: "#2b0f05",
+    head: "frills", ridge: "spines", tail: "curl", shimmer: true,
+    blast: { kind: "ball", core: "#f4ff81", mid: "#c6ff00", outer: "#76ff03" },
+  },
+  // Baby dragon still half in its egg, flapping like mad, hiccuping smoke.
+  hatchling: {
+    name: "Hatchling", art: hatchlingSvg, vb: [0, -20, 200, 150], scale: 0.55, cycle: 0.25, tilt: 25, waves: [2, 3],
+    body: "#4db6ac", shade: "#2e8b82", belly: "#c8f0e8", line: "#1f5f58",
+    wing: "#80cbc4", wingFar: "#3a9d93", bone: "#2e8b82", accent: "#ffcc80",
+    eye: "#7e57c2", pupil: "#1a1033",
+    blast: { kind: "puff", core: "#ffffff", mid: "#e0e0e0", outer: "#bdbdbd" },
+  },
+  // Wingless water dragon that swims through the sky.
+  rainweaver: {
+    name: "Rain Weaver", art: rainWeaverSvg, vb: [-10, -40, 460, 170], scale: 1.6, maxWidth: 0.7,
+    cycle: 0.5, tilt: 10, waves: [1, 1.8], bob: "none",
+    body: "#4fb3e8", shade: "#2a7fb8", belly: "#d8f1ff", line: "#1f5f8b",
+    accent: "#b39ddb", accent2: "#f3e5f5", eye: "#7e57c2", pupil: "#1a1033",
+    glow: "rgba(150, 210, 255, 0.5)",
   },
 };
 
@@ -420,11 +481,52 @@ function headGear(d) {
       <path d="M236 98 L226 108 L242 101 Z"/>
       <path d="M248 102 L242 113 L254 103 Z"/>`;
   }
+  if (d.head === "frills") {
+    return `
+      <path d="M234 74 C220 54 198 52 188 64 C198 66 203 72 199 80 C209 80 214 86 210 95 C220 93 228 89 232 85 Z"/>
+      <path class="ln" style="stroke:${d.shade};stroke-width:1.2" d="M230 78 L196 64 M230 82 L203 80 M230 86 L211 93"/>`;
+  }
+  if (d.head === "crest") {
+    return `
+      <path d="M234 72 C222 58 206 52 188 54 C202 60 212 68 220 78 Z"/>
+      <path d="M238 68 C232 52 220 42 204 38 C214 48 222 58 228 72 Z"/>
+      <path d="M246 66 C246 50 240 38 228 28 C234 42 236 54 236 68 Z"/>
+      <path d="M232 84 C220 86 210 92 204 100 C214 98 222 96 230 94 Z"/>`;
+  }
   return "";
 }
 
-function blast(d) {
-  const b = d.blast;
+function blast(b) {
+  if (b.kind === "bolt") {
+    return `
+      <path fill="${b.outer}" opacity="0.55" d="M0 -4 L26 -12 L21 -2 L50 -14 L44 0 L94 -8 L48 8 L54 -2 L22 10 L27 0 Z"/>
+      <path fill="${b.core}" d="M2 -2 L26 -8 L23 -1 L48 -9 L43 1 L86 -6 L46 5 L51 -1 L24 6 L27 0 Z"/>`;
+  }
+  if (b.kind === "gas") {
+    return `
+      <circle fill="${b.outer}" opacity="0.45" cx="18" cy="-4" r="14"/>
+      <circle fill="${b.mid}" opacity="0.6" cx="34" cy="4" r="12"/>
+      <circle fill="${b.core}" opacity="0.6" cx="26" cy="-10" r="9"/>`;
+  }
+  if (b.kind === "spark") {
+    return `
+      <path fill="${b.outer}" d="M14 -12 L17 -3 L26 0 L17 3 L14 12 L11 3 L2 0 L11 -3 Z"/>
+      <circle fill="${b.mid}" cx="14" cy="0" r="4"/><circle fill="${b.core}" cx="14" cy="0" r="2"/>`;
+  }
+  if (b.kind === "lava") {
+    return `
+      <circle fill="${b.outer}" opacity="0.4" cx="16" cy="0" r="16"/>
+      <circle fill="${b.mid}" cx="16" cy="0" r="10"/>
+      <circle fill="${b.core}" cx="14" cy="-2" r="5"/>
+      <circle fill="#4e342e" cx="21" cy="3" r="2.2"/><circle fill="#4e342e" cx="11" cy="5" r="1.6"/>`;
+  }
+  if (b.kind === "puff") {
+    return `
+      <circle fill="${b.outer}" opacity="0.7" cx="10" cy="0" r="7"/>
+      <circle fill="${b.mid}" opacity="0.8" cx="20" cy="-5" r="6"/>
+      <circle fill="${b.core}" opacity="0.9" cx="20" cy="4" r="5"/>
+      <path fill="#ffb300" d="M30 -3 L32 0 L35 1 L32 2 L30 5 L28 2 L25 1 L28 0 Z"/>`;
+  }
   if (b.kind === "flame") {
     return `
       <path fill="${b.outer}" opacity="0.85" d="M0 0 C14 -16 50 -20 84 -6 C66 -6 60 0 86 6 C52 22 14 16 0 0 Z"/>
@@ -446,32 +548,23 @@ const SANTA_HAT = `
     <rect fill="#ffffff" x="236" y="64" width="35" height="9" rx="4.5" transform="rotate(-6 253 68)"/>
     <circle fill="#ffffff" cx="209" cy="41" r="6"/>`;
 
-function dragonSvg(d, { santaHat = false, partyHat = false, blast: breath = true, say = "" } = {}) {
+function tailTip(d) {
+  if (d.tail === "curl") {
+    return `<path class="c-far" fill="${d.wingFar}" d="M32 90 C18 82 4 88 4 98 C4 108 18 110 22 102 C24 97 19 93 14 96 C16 90 25 92 32 96 Z"/>`;
+  }
   return `
-<svg class="dragon" viewBox="0 -40 320 240" xmlns="http://www.w3.org/2000/svg">
-  <g class="wing wing-far"><g transform="${grow(WING_SCALE * 0.95)} translate(-14 -4)">
-    <path fill="${d.wingFar}" d="${WING_PATH}"/>
-    <path class="bones" stroke="${d.shade}" d="${WING_BONES}"/>
-  </g></g>
-  <g class="tail">
-    <path fill="${d.body}" d="${TAIL_PATH}"/>
-    <path fill="${d.wing}" d="M31 90 C23 76 11 71 3 72 C9 79 14 87 22 92 Z"/>
-    <path fill="${d.wingFar}" d="M31 95 C21 103 11 111 3 111 C9 103 16 97 24 92 Z"/>
+    <path class="c-wing" fill="${d.wing}" d="M31 90 C23 76 11 71 3 72 C9 79 14 87 22 92 Z"/>
+    <path class="c-far" fill="${d.wingFar}" d="M31 95 C21 103 11 111 3 111 C9 103 16 97 24 92 Z"/>
     <g fill="${d.accent}">${d.ridge === "spikes" ? `
-      <path d="M26 92 L2 84 L24 96 Z"/><path d="M28 95 L6 104 L30 97 Z"/>` : ""}</g>
-  </g>
-  <g fill="${d.shade}">
-    <path d="M138 122 C143 134 139 143 130 148 C130 140 128 132 125 124 Z"/>
-    <path d="M192 119 C197 130 195 138 188 142 C186 135 184 128 181 121 Z"/>
-  </g>
-  <path fill="${d.body}" d="${BODY_PATH}"/>
-  <path fill="${d.belly}" d="${BELLY_PATH}"/>
-  <path class="sheen" d="M124 94 C148 85 178 84 198 90"/>
-  <g fill="${d.accent}" class="ridge">${ridge(d)}</g>
-  <g class="head"><g transform="translate(240 90) scale(${HEAD_SCALE}) translate(-240 -90)">
-    <path fill="${d.body}" d="${NECK_PATH}"/>
+      <path d="M26 92 L2 84 L24 96 Z"/><path d="M28 95 L6 104 L30 97 Z"/>` : ""}</g>`;
+}
+
+function dragonHead(d, breath, b, { santaHat = false, partyHat = false } = {}) {
+  return `<g class="head"><g transform="translate(240 90) scale(${HEAD_SCALE}) translate(-240 -90)">
+    <path class="c-body" fill="${d.body}" d="${NECK_PATH}"/>
     <g fill="${d.head === "ears" ? d.shade : d.accent}">${headGear(d)}</g>
-    <path fill="${d.body}" d="${HEAD_PATH}"/>
+    <path class="c-body" fill="${d.body}" d="${HEAD_PATH}"/>
+    ${d.head === "crest" ? `<ellipse fill="${d.belly}" opacity="0.85" cx="254" cy="85" rx="12" ry="11"/>` : ""}
     <path fill="${d.shade}" opacity="0.55" d="M242 75 C250 70 262 71 266 77 C258 74 250 74 242 79 Z"/>${santaHat ? SANTA_HAT : ""}${partyHat ? PARTY_HAT : ""}
     <path class="jaw" d="${JAW_PATH}"/>
     <circle fill="${d.shade}" cx="276" cy="84" r="1.6"/>
@@ -479,13 +572,138 @@ function dragonSvg(d, { santaHat = false, partyHat = false, blast: breath = true
     <ellipse fill="${d.pupil}" cx="255.5" cy="84" rx="1.8" ry="5.4"/>
     <circle fill="#ffffff" opacity="0.9" cx="251.6" cy="81" r="1.7"/>
   </g></g>
-  <g class="wing wing-near"><g transform="${grow(WING_SCALE)}">
-    <path fill="${d.wing}" d="${WING_PATH}"/>
-    <path class="bones" stroke="${d.bone}" d="${WING_BONES}"/>
-  </g></g>
-  ${breath ? `<g transform="translate(${MOUTH[0]} ${MOUTH[1]})"><g class="blast">${blast(d)}</g></g>` : ""}
+  ${breath ? `<g transform="translate(${MOUTH[0]} ${MOUTH[1]})"><g class="blast">${blast(b)}</g></g>` : ""}`;
+}
+
+function dragonSvg(d, { santaHat = false, partyHat = false, blast: breath = true, say = "" } = {}) {
+  const wing = (cls, fill, bones, transform) => `<g class="wing ${cls}"><g transform="${transform}">
+    <path class="${cls.includes("far") ? "c-far" : "c-wing"}" fill="${fill}" d="${WING_PATH}"/>
+    <path class="bones" stroke="${bones}" d="${WING_BONES}"/>
+  </g></g>`;
+  const rearWings = d.wings === 4;
+  const heads = d.heads === 2
+    ? `<g transform="translate(-6 -6) rotate(-44 198 108)">${dragonHead(d, breath, d.blast, { santaHat, partyHat })}</g>
+       <g transform="translate(0 6) rotate(24 198 108)">${dragonHead(d, breath, d.blast2 || d.blast)}</g>`
+    : dragonHead(d, breath, d.blast, { santaHat, partyHat });
+  return `
+<svg class="dragon" viewBox="0 -40 320 240" xmlns="http://www.w3.org/2000/svg">
+  <g class="${d.shimmer ? "shimmer" : "body"}">
+  ${rearWings ? wing("wing2 wing-far", d.wingFar, d.shade, `translate(-44 4) ${grow(WING_SCALE * 0.68)} translate(-10 -3)`) : ""}
+  ${wing("wing-far", d.wingFar, d.shade, `${grow(WING_SCALE * 0.95)} translate(-14 -4)`)}
+  <g class="tail">
+    <path class="c-body" fill="${d.body}" d="${TAIL_PATH}"/>
+    ${tailTip(d)}
+  </g>
+  <g fill="${d.shade}">
+    <path d="M138 122 C143 134 139 143 130 148 C130 140 128 132 125 124 Z"/>
+    <path d="M192 119 C197 130 195 138 188 142 C186 135 184 128 181 121 Z"/>
+  </g>
+  <path class="c-body" fill="${d.body}" d="${BODY_PATH}"/>
+  <path class="c-belly" fill="${d.belly}" d="${BELLY_PATH}"/>
+  <path class="sheen" d="M124 94 C148 85 178 84 198 90"/>
+  ${d.stripes ? `<path class="zap" style="stroke:${d.accent};stroke-width:2.4;fill:none" d="M116 100 L128 93 L140 100 L152 92 L164 99 L176 91 L190 97 M56 99 L68 95 L80 100 L92 95 L104 99"/>` : ""}
+  <g fill="${d.accent}" class="ridge">${ridge(d)}</g>
+  ${d.heads === 2 ? "" : heads}
+  ${rearWings ? wing("wing2", d.wing, d.bone, `translate(-44 4) ${grow(WING_SCALE * 0.72)}`) : ""}
+  ${wing("wing-near", d.wing, d.bone, grow(WING_SCALE))}
+  ${d.heads === 2 ? heads : ""}
+  </g>
   ${say ? speechFor(226, -40, say, "#4a148c") : ""}
 </svg>`;
+}
+
+/* ---- Dragons with their own build ---------------------------------------- */
+
+function boulderSvg(d) {
+  const warts = [[110, 70, 4], [128, 58, 5], [150, 62, 4], [172, 70, 3.5], [124, 86, 3], [98, 92, 4], [160, 88, 3], [140, 78, 2.5]]
+    .map(([x, y, r]) => `<circle class="ns" fill="${d.shade}" cx="${x}" cy="${y}" r="${r}"/>`).join("");
+  const spikes = [0, 60, 120, 180, 240, 300]
+    .map((a) => `<path fill="${d.shade}" transform="rotate(${a} 32 94)" d="M28 82 L32 72 L36 82 Z"/>`).join("");
+  return `${svgOpen("boulder", [0, -30, 260, 200])}
+    <g class="buzz far"><path fill="${d.wingFar}" d="M150 52 C140 30 120 20 104 24 C112 34 116 44 118 54 Z"/></g>
+    <g class="ctail">
+      <path fill="${d.body}" d="M80 102 C62 104 48 98 36 92 C44 106 58 114 82 118 Z"/>
+      ${spikes}<circle fill="${d.shade}" cx="32" cy="94" r="12"/>
+    </g>
+    <path fill="${d.shade}" d="M106 136 C104 150 110 156 118 154 C120 146 118 140 116 134 Z M178 134 C178 146 184 150 192 148 C192 140 190 136 188 132 Z"/>
+    <path fill="${d.body}" d="M72 100 C70 62 108 40 148 42 C192 44 214 74 210 104 C206 136 176 152 138 150 C100 148 74 132 72 100 Z"/>
+    <path class="ns" fill="${d.belly}" d="M96 126 C120 142 170 144 196 120 C192 138 172 148 140 148 C112 148 100 140 96 126 Z"/>
+    <path class="ln" style="stroke:${d.shade};stroke-width:1.4" d="M104 132 C130 140 168 140 190 128 M112 141 C134 146 160 146 180 138"/>
+    ${warts}
+    <path fill="${d.body}" d="M126 140 C124 154 130 160 138 158 C140 150 138 144 136 138 Z M164 140 C164 152 170 156 178 154 C178 146 176 142 174 138 Z"/>
+    <path fill="${d.shade}" d="M200 58 C198 50 204 46 208 52 Z M214 54 C214 46 220 44 222 50 Z"/>
+    <path fill="${d.body}" d="M186 62 C204 48 236 52 248 72 C256 86 254 106 238 114 C222 122 198 118 188 106 C180 94 178 74 186 62 Z"/>
+    <path fill="${d.shade}" d="M200 108 C214 118 234 118 246 104 C248 112 240 122 224 124 C210 124 200 118 200 108 Z"/>
+    <path class="ns" fill="#fffde7" d="M210 112 L214 104 L218 112 Z M224 113 L228 105 L232 112 Z M238 109 L241 101 L244 107 Z"/>
+    <path fill="${d.shade}" d="M206 66 C214 59 228 59 234 66 C226 66 214 68 206 73 Z"/>
+    <circle fill="${d.eye}" cx="222" cy="75" r="6"/><circle class="ns" fill="${d.pupil}" cx="223.5" cy="75" r="2.6"/>
+    <circle class="ns" fill="#ffffff" cx="220.5" cy="73" r="1.4"/>
+    <circle class="ns" fill="${d.shade}" cx="247" cy="82" r="2"/><circle class="ns" fill="${d.shade}" cx="249" cy="90" r="2"/>
+    <g class="buzz"><path fill="${d.wing}" d="M158 50 C152 26 134 14 116 16 C124 28 126 40 126 52 Z"/>
+      <path class="ln" style="stroke:${d.bone};stroke-width:1.3" d="M156 48 C146 34 134 24 120 18 M156 48 C142 40 134 34 126 30"/></g>
+    <g transform="translate(252 98)"><g class="blast">${blast(d.blast)}</g></g>
+  </svg>`;
+}
+
+function hatchlingSvg(d) {
+  return `${svgOpen("hatchling", [0, -20, 200, 150])}
+    <path class="ln" style="stroke:${d.body};stroke-width:8" d="M66 98 C44 100 32 90 36 78 C40 70 50 72 49 80"/>
+    <path fill="${d.accent}" d="M50 80 L58 72 L56 84 Z"/>
+    <g class="hwing far"><path fill="${d.wingFar}" d="M98 66 C90 46 74 38 62 42 C68 50 70 58 68 66 C76 64 84 66 90 72 Z"/></g>
+    <path fill="${d.body}" d="M70 96 C66 74 82 58 104 58 C124 58 136 72 134 92 C132 110 118 118 102 118 C84 118 72 110 70 96 Z"/>
+    <ellipse class="ns" fill="${d.belly}" cx="112" cy="94" rx="14" ry="16"/>
+    <path fill="#fff8e1" d="M62 92 L70 84 L78 94 L88 84 L98 94 L108 84 L118 94 L128 84 L138 92 C140 116 122 130 100 130 C78 130 60 116 62 92 Z"/>
+    <circle class="ns" fill="#b3e5fc" cx="82" cy="110" r="4"/><circle class="ns" fill="#f8bbd0" cx="104" cy="116" r="3.5"/><circle class="ns" fill="#c5e1a5" cx="124" cy="106" r="3"/>
+    <path fill="${d.accent}" d="M127 31 L124 18 L135 27 Z M141 25 L144 12 L151 24 Z"/>
+    <path fill="${d.body}" d="M112 54 C112 34 128 22 146 24 C166 26 178 42 174 60 C170 76 154 82 138 80 C122 78 112 68 112 54 Z"/>
+    <ellipse class="ns" fill="${d.belly}" cx="164" cy="64" rx="10" ry="7"/>
+    <ellipse fill="#ffffff" cx="146" cy="48" rx="9" ry="10"/>
+    <circle class="ns" fill="${d.eye}" cx="148" cy="49" r="6.5"/><circle class="ns" fill="${d.pupil}" cx="149" cy="49" r="3.5"/>
+    <circle class="ns" fill="#ffffff" cx="151" cy="46" r="2"/><circle class="ns" fill="#ffffff" cx="146" cy="52" r="1"/>
+    <circle class="ns" fill="#f8bbd0" cx="140" cy="64" r="4.5"/>
+    <circle class="ns" fill="${d.shade}" cx="170" cy="58" r="1.4"/>
+    <path class="ln" style="stroke:${d.line};stroke-width:1.6" d="M156 70 C160 73 166 72 169 68"/>
+    <path class="ns" fill="#ffffff" d="M160 71 L162 75 L164 71 Z"/>
+    <g class="hwing"><path fill="${d.wing}" d="M110 64 C102 42 86 32 72 36 C78 44 80 54 78 62 C86 60 96 62 102 70 Z"/></g>
+    <g transform="translate(174 66)"><g class="blast">${blast(d.blast)}</g></g>
+  </svg>`;
+}
+
+function rainWeaverSvg(d) {
+  const n = 16;
+  const segment = (x, i) => {
+    const r = 12 + 4 * Math.sin((Math.PI * (i + 2)) / (n + 2));
+    return `<g transform="translate(${x} 70)"><g class="wseg" style="animation-delay:${(-i * 0.08).toFixed(2)}s">
+      <path class="mane" fill="${i % 3 ? d.accent : d.accent2}" d="M6 ${-r + 3} C0 ${-r - 12} -16 ${-r - 18} -34 ${-r - 12} C-44 ${-r - 9} -50 ${-r - 2} -56 ${-r + 2} C-44 ${-r - 2} -32 ${-r - 2} -20 ${-r + 2} C-12 ${-r + 4} -6 ${-r + 6} -2 ${-r + 8} Z"/>
+      ${i === 3 || i === 11 ? `<path fill="${d.shade}" d="M-6 ${r - 4} L-10 ${r + 12} L-4 ${r + 13} L-2 ${r + 16} L2 ${r + 12} L4 ${r - 2} Z"/>` : ""}
+      <ellipse class="ns" fill="${d.body}" rx="${r + 6}" ry="${r}"/>
+      <ellipse class="ns" fill="${d.belly}" cx="0" cy="${(r * 0.55).toFixed(1)}" rx="${r + 4}" ry="${(r * 0.38).toFixed(1)}"/>
+      <path class="ln" style="stroke:${d.shade};stroke-width:1.1;opacity:0.45" d="M-6 ${-r * 0.4} q3 -3 6 0 q3 -3 6 0"/>
+    </g></g>`;
+  };
+  const drops = [[6, 40, 0], [-6, 96, -0.4], [40, 116, -0.7]].map(([x, y, t]) => sparkle(x, y, 0.45, "#e1f5fe", t)).join("");
+  return `${svgOpen("rainweaver", [-10, -40, 460, 170])}
+    ${drops}
+    <g transform="translate(12 70)"><g class="wseg" style="animation-delay:0.1s">
+      <path fill="${d.accent}" d="M8 0 C-10 -22 -30 -16 -42 -26 C-36 -10 -38 2 -48 12 C-32 14 -14 8 4 6 Z"/>
+      <path class="ns" fill="${d.accent2}" d="M4 0 C-8 -12 -20 -10 -28 -16 C-24 -6 -26 2 -32 8 C-20 8 -8 6 2 4 Z"/>
+    </g></g>
+    ${Array.from({ length: n }, (_, i) => segment(30 + i * 20, i)).join("")}
+    <g class="wseg" style="animation-delay:${(-n * 0.08).toFixed(2)}s">
+      <path class="mane" fill="${d.accent}" d="M350 52 C334 28 308 20 290 24 C304 34 310 44 312 54 C300 50 290 54 282 62 C300 62 314 66 324 72 Z"/>
+      <path fill="${d.body}" d="M340 58 C348 40 380 36 400 46 C414 52 424 62 422 72 C418 80 404 82 390 80 C372 80 352 78 342 70 Z"/>
+      <path class="ns" fill="${d.belly}" d="M392 66 C404 66 414 68 420 72 C416 78 404 80 392 78 Z"/>
+      <path class="ln" style="stroke:${d.accent2};stroke-width:3" d="M368 42 C364 30 358 24 350 22 M362 32 L353 34 M378 40 C378 28 374 20 368 16"/>
+      <path class="mane" fill="${d.accent2}" d="M366 44 C356 36 346 36 340 40 C348 42 352 46 354 52 Z"/>
+      <ellipse fill="#ffffff" cx="380" cy="58" rx="7" ry="7.5"/>
+      <circle class="ns" fill="${d.eye}" cx="382" cy="58" r="5"/><circle class="ns" fill="${d.pupil}" cx="383" cy="58" r="2.6"/>
+      <circle class="ns" fill="#ffffff" cx="384.5" cy="56" r="1.5"/>
+      <path class="ln" style="stroke:${d.line};stroke-width:1.3" d="M374 51 L371 47 M378 50 L377 46"/>
+      <circle class="ns" fill="${d.shade}" cx="416" cy="64" r="1.6"/>
+      <path class="ln" style="stroke:${d.line};stroke-width:1.5" d="M400 74 C406 77 412 76 416 73"/>
+      <path class="ln whisker" style="stroke:${d.accent2};stroke-width:2" d="M418 66 C430 60 438 50 450 52 M414 72 C428 78 436 88 450 84"/>
+    </g>
+  </svg>`;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -2024,6 +2242,22 @@ const DRAGON_CSS = `
   animation: flap var(--cycle) ease-in-out infinite;
 }
 .wing-far { animation-delay: calc(var(--cycle) * -0.1); }
+.wing2 { transform-origin: 128px 101px; animation-delay: calc(var(--cycle) * -0.4); }
+.wing2.wing-far { animation-delay: calc(var(--cycle) * -0.5); }
+.zap { animation: zap 0.5s steps(2, end) infinite; }
+.shimmer { animation: camo calc(var(--dur) * 0.32) ease-in-out calc(var(--dur) * 0.34) 1; }
+.shimmer .c-body { animation: chroma-body 3s linear infinite; }
+.shimmer .c-wing { animation: chroma-wing 3s linear infinite; }
+.shimmer .c-far { animation: chroma-far 3s linear infinite; }
+.shimmer .c-belly { animation: chroma-belly 3s linear infinite; }
+.buzz { transform-box: fill-box; transform-origin: 70% 100%; animation: buzz 0.09s linear infinite alternate; }
+.buzz.far { animation-delay: -0.045s; }
+.ctail { transform-box: fill-box; transform-origin: 100% 40%; animation: sway calc(var(--cycle) * 2) ease-in-out infinite; }
+.hwing { transform-box: fill-box; transform-origin: 90% 90%; animation: hflap 0.15s ease-in-out infinite alternate; }
+.hwing.far { animation-delay: -0.07s; }
+.wseg { animation: weave 1.4s ease-in-out infinite; }
+.mane { transform-box: fill-box; transform-origin: 100% 100%; animation: mane 0.8s ease-in-out infinite; }
+.whisker { transform-box: fill-box; transform-origin: 0 50%; animation: swing-tiny 0.9s ease-in-out infinite; }
 .tail {
   transform-box: view-box; transform-origin: ${TAIL_ROOT};
   animation: sway calc(var(--cycle) * 2) ease-in-out infinite;
@@ -2048,6 +2282,16 @@ const DRAGON_CSS = `
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(3deg); }
 }
+@keyframes zap { 0% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes camo { 0%, 100% { opacity: 1; } 40%, 60% { opacity: 0.15; } }
+@keyframes chroma-body { 0%, 100% { fill: #3fa796; } 33% { fill: #8e5cc9; } 66% { fill: #e5732a; } }
+@keyframes chroma-wing { 0%, 100% { fill: #5cc1b0; } 33% { fill: #b388ff; } 66% { fill: #ffa45c; } }
+@keyframes chroma-far { 0%, 100% { fill: #2f7d70; } 33% { fill: #5e3c99; } 66% { fill: #b34f14; } }
+@keyframes chroma-belly { 0%, 100% { fill: #d4ebb0; } 33% { fill: #e1bee7; } 66% { fill: #ffe0b2; } }
+@keyframes buzz { from { transform: scaleY(1); } to { transform: scaleY(0.25) skewX(-10deg); } }
+@keyframes hflap { from { transform: rotate(10deg); } to { transform: rotate(-35deg); } }
+@keyframes weave { 0%, 100% { transform: translateY(-15px); } 50% { transform: translateY(15px); } }
+@keyframes mane { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(12deg); } }
 @keyframes blast {
   0% { opacity: 0; transform: translateX(0) scale(0.2); }
   12% { opacity: 1; }
@@ -2066,20 +2310,21 @@ const DRAGON_CSS = `
 // its theme. flip: false keeps front-facing art (and its text) unmirrored
 // when travelling left.
 
-const dragonActor = (key) => ({
-  theme: "dragons", name: DRAGONS[key].name, motion: "fly", bob: "fly",
-  scale: 1, vb: [0, -40, 320, 240], weight: 1, cycle: 0.42, tilt: 22,
-  line: DRAGONS[key].line, glow: DRAGONS[key].glow, css: DRAGON_CSS,
-  event: { max: 0.9, share: 0.3 }, svg: () => dragonSvg(DRAGONS[key]),
-});
+const dragonActor = (key) => {
+  const d = DRAGONS[key];
+  return {
+    theme: "dragons", name: d.name, motion: "fly", bob: d.bob || "fly",
+    scale: d.scale || 1, maxWidth: d.maxWidth, vb: d.vb || [0, -40, 320, 240], weight: 1,
+    cycle: d.cycle || 0.42, tilt: d.tilt ?? 22, waves: d.waves,
+    line: d.line, glow: d.glow, css: DRAGON_CSS,
+    event: { max: 0.9, share: 0.3 }, svg: () => (d.art ? d.art(d) : dragonSvg(d)),
+  };
+};
 
 const SAY = { max: 1.8, share: 0.4 };
 
 const ACTORS = {
-  shadow: dragonActor("shadow"),
-  spike: dragonActor("spike"),
-  ember: dragonActor("ember"),
-  moon: dragonActor("moon"),
+  ...Object.fromEntries(Object.keys(DRAGONS).map((key) => [key, dragonActor(key)])),
 
   sleigh: {
     theme: "christmas", name: "Santa's sleigh", motion: "fly", bob: "gentle",

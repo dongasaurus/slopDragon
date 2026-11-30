@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.0
+
+- Seven new dragons in the dragons theme: Boulder Belly, Twin Snout (two heads), Four Wing, Spark Storm (lightning), Shimmer Scale (changes colour and fades out mid-flight), Hatchling (a baby still in its egg) and Rain Weaver (a wingless water dragon).
+
 ## 1.7.0
 
 - New `weather` theme: visitors match the weather outside, read from your own weather entity (`weather_entity`), for example the Bureau of Meteorology integration. Sun in sunnies, clouds, a duck with an umbrella, storm clouds, a kite, a snowman, a penguin, a night owl, and a melting ice cream when it's 35°C or hotter.
