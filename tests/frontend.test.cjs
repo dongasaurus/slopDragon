@@ -160,9 +160,10 @@ test("fly on load", async () => {
 
 const CAST = {
   dragons: ["shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
-    "hatchling", "rainweaver"],
-  christmas: ["sleigh", "reindeer", "elf", "xmasdragon"],
-  australianchristmas: ["kangaroos", "surfing", "cricket", "aircon", "coolreindeer", "floatie", "xmasdragon"],
+    "hatchling", "rainweaver", "sidedragon", "sidedragondrawing", "reddragon", "reddragondrawing"],
+  christmas: ["sleigh", "reindeer", "elf", "xmasdragon", "treedragon", "treedragondrawing"],
+  australianchristmas: ["kangaroos", "surfing", "cricket", "aircon", "coolreindeer", "floatie", "xmasdragon", "treedragon",
+    "treedragondrawing"],
   halloween: ["witch", "bats", "ghost", "skeleton", "pumpkin"],
   easter: ["bunny", "chick", "butterflies"],
   minecraft: ["steve", "creeper", "enderman", "mcskeleton", "denis"],
@@ -216,7 +217,7 @@ test("walkers and hoppers cross along the bottom of the screen", async () => {
   const page = await open("", { clock: false });
   for (const key of ["elf", "skeleton", "pumpkin", "bunny", "chick", "surfing", "cricket", "coolreindeer", "steve",
     "creeper", "enderman", "mcskeleton", "denis", "duck", "snowman", "penguin", "icecream", "liondance", "leprechaun",
-    "calavera", "cake"]) {
+    "calavera", "cake", "treedragon", "treedragondrawing"]) {
     const bottom = await page.evaluate((k) => {
       window.dragonFlyby.stop();
       window.dragonFlyby.fly(k);

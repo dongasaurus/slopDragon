@@ -237,7 +237,7 @@ class InstallerTest(unittest.TestCase):
 
     def test_addon_schema_matches_installer_defaults(self) -> None:
         text = (ADDON / "config.yaml").read_text()
-        self.assertIn("  dragon: list(random|shadow|spike|ember|moon|boulder|twinsnout|fourwing|sparkstorm|shimmer|hatchling|rainweaver)?\n", text)
+        self.assertIn("  dragon: list(random|shadow|spike|ember|moon|boulder|twinsnout|fourwing|sparkstorm|shimmer|hatchling|rainweaver|sidedragon|sidedragondrawing|reddragon|reddragondrawing)?\n", text)
         self.assertIn("  birthdays: []\n", text)
         for holiday in install.HOLIDAYS:
             self.assertIn(f"    - {holiday}\n", text)

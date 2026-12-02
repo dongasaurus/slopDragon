@@ -16,7 +16,7 @@ configuration:
     description: Chance that a unicorn flies by instead of the usual visitor, in every theme. 0 turns it off, 25 is the most. Default 5.
   dragon:
     name: Dragon (dragons and auto themes only)
-    description: "Pick one dragon instead of a random one: shadow (Shadow Wing), spike (Spike Tail), ember (Ember Horn), moon (Moon Glider), boulder (Boulder Belly), twinsnout (Twin Snout), fourwing (Four Wing), sparkstorm (Spark Storm), shimmer (Shimmer Scale), hatchling (Hatchling) or rainweaver (Rain Weaver). Only used by the dragons theme, and by auto outside the holidays."
+    description: "Pick one dragon instead of a random one: shadow (Shadow Wing), spike (Spike Tail), ember (Ember Horn), moon (Moon Glider), boulder (Boulder Belly), twinsnout (Twin Snout), fourwing (Four Wing), sparkstorm (Spark Storm), shimmer (Shimmer Scale), hatchling (Hatchling), rainweaver (Rain Weaver), sidedragon (Side-on Dragon), reddragon (Red Dragon), or sidedragondrawing / reddragondrawing for the original drawings. Only used by the dragons theme, and by auto outside the holidays."
   size:
     name: Size
     description: How big the visitors are drawn (small, medium, large or extralarge).
