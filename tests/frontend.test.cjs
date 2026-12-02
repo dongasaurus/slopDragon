@@ -160,11 +160,12 @@ test("fly on load", async () => {
 
 const CAST = {
   dragons: ["shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
-    "hatchling", "rainweaver", "startail", "startaildrawing", "reddragon", "reddragondrawing"],
+    "hatchling", "rainweaver", "startail", "startaildrawing", "reddragon", "reddragondrawing",
+    "treedragon", "treedragondrawing", "blizzardbones", "blizzardbonesdrawing"],
   christmas: ["sleigh", "reindeer", "elf", "xmasdragon", "treedragon", "treedragondrawing"],
   australianchristmas: ["kangaroos", "surfing", "cricket", "aircon", "coolreindeer", "floatie", "xmasdragon", "treedragon",
     "treedragondrawing"],
-  halloween: ["witch", "bats", "ghost", "skeleton", "pumpkin"],
+  halloween: ["witch", "bats", "ghost", "skeleton", "pumpkin", "blizzardbones", "blizzardbonesdrawing"],
   easter: ["bunny", "chick", "butterflies"],
   minecraft: ["steve", "creeper", "enderman", "mcskeleton", "denis"],
   weather: ["sun", "cloud", "raincloud", "stormcloud", "duck", "kite", "snowman", "penguin", "owl", "icecream"],
@@ -532,4 +533,28 @@ test("the Dragons list picks which dragons can appear", async () => {
   page = await open("theme=auto&interval=1&unicorn=0&dragons=hatchling", { time: new Date("2026-07-04T12:00:00").getTime() });
   assert.deepEqual([...new Set(await visitors(page, 4))], ["hatchling"]);
   await page.close();
+});
+
+test("family dragons that visit more than one theme", async () => {
+  const page = await open("unicorn=0");
+  const themes = await page.evaluate(() => Object.fromEntries(
+    ["treedragon", "treedragondrawing", "blizzardbones", "blizzardbonesdrawing"].map((k) => {
+      window.dragonFlyby.stop();
+      window.dragonFlyby.fly(k);
+      return [k, document.querySelector("dragon-flyby-overlay").dataset.character];
+    })));
+  assert.deepEqual(Object.values(themes), ["treedragon", "treedragondrawing", "blizzardbones", "blizzardbonesdrawing"]);
+  await page.close();
+
+  // Blizzard Bones shows up in Halloween, the tree dragon in the dragons theme.
+  for (const [theme, key] of [["halloween", "blizzardbones"], ["dragons", "treedragon"]]) {
+    const p = await open(`theme=${theme}&interval=1&unicorn=0&dragons=treedragon,blizzardbones`);
+    let found = false;
+    for (let i = 0; i < 60 && !found; i++) {
+      await p.clock.runFor(60 * 1000);
+      found = (await character(p)) === key;
+    }
+    assert.ok(found, `${key} appears in ${theme}`);
+    await p.close();
+  }
 });

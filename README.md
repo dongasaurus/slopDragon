@@ -20,7 +20,7 @@ The dragons are original artwork inspired by the films *How to Train Your Dragon
 | Hatchling (`hatchling`) | A baby still half in its eggshell, flapping frantically | A hiccup of smoke |
 | Rain Weaver (`rainweaver`) | Wingless water dragon that swims through the sky, flowing lavender mane | None, it just glides |
 
-Plus Star Tail and the Red Dragon, drawn by the family's children. See [Family dragons](#family-dragons).
+Plus Star Tail, the Red Dragon, the Christmas Tree Dragon and Blizzard Bones, drawn by the family's children. See [Family dragons](#family-dragons).
 
 ## Themes
 
@@ -34,7 +34,7 @@ Set the `theme` option to swap the dragons for seasonal, weather or Minecraft vi
 | --- | --- |
 | `christmas` | Santa's sleigh and reindeer fly by ("Ho ho ho!"), a lone reindeer gallops across the sky, a dragon flies by in a Santa hat, the Christmas Tree Dragon hops past, an elf walks along the bottom carrying a present. |
 | `australianchristmas` | Christmas in an Aussie summer: Santa's sleigh pulled by hopping kangaroos ("G'day!"), Santa surfing a wave along the bottom, Santa in cricket pads and zinc cream running between the wickets ("Yes! Run!"), Santa cooling off in a deckchair in front of the air conditioner ("Ahhh, bliss!"), a reindeer in sunnies cooling off with a fan, Santa drifting past on a flamingo pool floatie with a cold drink, the dragon in a Santa hat, and the Christmas Tree Dragon. |
-| `halloween` | A witch on her broomstick (with her cat) and a swarm of bats fly by, a ghost floats past ("BOO!"), a skeleton walks and a jack-o'-lantern hops along the bottom. |
+| `halloween` | A witch on her broomstick (with her cat) and a swarm of bats fly by, a ghost floats past ("BOO!"), a skeleton walks and a jack-o'-lantern hops along the bottom, and Blizzard Bones blasts ice. |
 | `easter` | The Easter bunny hops along the bottom with a basket of eggs, a chick in its eggshell waddles past, butterflies flutter by. |
 | `minecraft` | Blocky pixel-art visitors walking along the bottom: Steve with a diamond pickaxe, a creeper that flashes and hisses ("Sssss...", it never explodes), an enderman carrying a grass block that teleports mid-walk, a skeleton archer that fires an arrow, and Denis the dog ("Woof!"). Not part of `auto`. |
 | `weather` | Visitors that match the weather outside, read from your weather entity. See [Weather theme](#weather-theme). |
@@ -126,13 +126,14 @@ Untick holidays in `auto_holidays` to leave them out. `weather` and `minecraft` 
 
 ![Family dragons](docs/family.png)
 
-Three dragons were drawn by the family's children. Each comes in two versions: redrawn in the app's style (top), and the original drawing traced into a sticker (bottom).
+Four dragons were drawn by the family's children. Each comes in two versions: redrawn in the app's style (top), and the original drawing traced into a sticker (bottom).
 
 | Dragon | Where it appears | What it does |
 | --- | --- | --- |
 | Star Tail (`startail`, `startaildrawing`) | `dragons` | Five legs, round spotted wings, a star-tipped tail. Breathes smoky fire. |
 | Red Dragon (`reddragon`, `reddragondrawing`) | `dragons` | Floats past with its yellow balloon, flapping its wings. |
-| Christmas Tree Dragon (`treedragon`, `treedragondrawing`) | `christmas`, `australianchristmas` | Hops along the bottom of the screen. |
+| Christmas Tree Dragon (`treedragon`, `treedragondrawing`) | `dragons`, `christmas`, `australianchristmas` | Hops along the bottom of the screen. |
+| Blizzard Bones (`blizzardbones`, `blizzardbonesdrawing`) | `dragons`, `halloween` | A skeleton dragon with four icy wings and glowing eyes. Shoots a blast of ice shards. |
 
 ## The unicorn
 

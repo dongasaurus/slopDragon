@@ -34,10 +34,10 @@ After changing options, start the add-on again and refresh your dashboards.
 
 | Theme | Who shows up |
 | --- | --- |
-| `dragons` | Original dragons inspired by *How to Train Your Dragon* and other children's films, plus Star Tail and the Red Dragon drawn by the family's children. |
+| `dragons` | Original dragons inspired by *How to Train Your Dragon* and other children's films, plus Star Tail, the Red Dragon, the Christmas Tree Dragon and Blizzard Bones drawn by the family's children. |
 | `christmas` | Santa's sleigh and reindeer, a flying reindeer, a dragon in a Santa hat, the Christmas Tree Dragon, an elf walking along the bottom with a present. |
 | `australianchristmas` | Santa's sleigh pulled by kangaroos, Santa surfing, Santa playing cricket, Santa cooling off in front of the air conditioner, a reindeer with a fan, Santa on a flamingo pool floatie, a dragon in a Santa hat, the Christmas Tree Dragon. |
-| `halloween` | A witch on a broomstick, a swarm of bats, a ghost, a skeleton walking and a jack-o'-lantern hopping along the bottom. |
+| `halloween` | A witch on a broomstick, a swarm of bats, a ghost, a skeleton walking and a jack-o'-lantern hopping along the bottom, Blizzard Bones the ice-breathing skeleton dragon. |
 | `easter` | The Easter bunny hopping with a basket of eggs, a chick waddling, butterflies. |
 | `minecraft` | Blocky pixel art walking along the bottom: Steve with a pickaxe, a creeper that flashes and hisses, an enderman carrying a block, a skeleton archer, Denis the dog. |
 | `weather` | Matches the weather: sun in sunnies, clouds, a duck with an umbrella in the rain, storm clouds, a kite when windy, a snowman and penguin in snow, an owl at night, a melting ice cream at 35°C or more. |

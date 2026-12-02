@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.0
+
+- New family dragon: **Blizzard Bones**, a skeleton dragon with four icy wings that shoots ice. Redrawn in the app's style and as the original drawing, in the dragons and Halloween themes.
+- The Christmas Tree Dragon (both versions) now also visits the dragons theme, and can be picked in the Dragons list.
+
 ## 1.9.0
 
 - Family dragons, drawn by the family's children, each redrawn in the app's style and as the original drawing: Star Tail and the Red Dragon (dragons theme) and the Christmas Tree Dragon (both Christmas themes).

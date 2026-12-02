@@ -37,6 +37,7 @@ MAX_DURATION = 10
 DRAGONS = [
     "shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
     "hatchling", "rainweaver", "startail", "startaildrawing", "reddragon", "reddragondrawing",
+    "treedragon", "treedragondrawing", "blizzardbones", "blizzardbonesdrawing",
 ]
 HOLIDAYS = [
     "birthdays", "newyear", "valentines", "stpatricks", "lunarnewyear", "diwali",
