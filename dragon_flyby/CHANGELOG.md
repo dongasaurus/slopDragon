@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+
+- Family dragons, drawn by the family's children, each redrawn in the app's style and as the original drawing: Star Tail and the Red Dragon (dragons theme) and the Christmas Tree Dragon (both Christmas themes).
+- The single **Dragon** setting is replaced by **Dragons**: tick any number of dragons and each visit picks one of them at random. All are ticked by default. An old saved Dragon choice is ignored, so all dragons appear until you change the list.
+
 ## 1.8.0
 
 - Seven new dragons in the dragons theme: Boulder Belly, Twin Snout (two heads), Four Wing, Spark Storm (lightning), Shimmer Scale (changes colour and fades out mid-flight), Hatchling (a baby still in its egg) and Rain Weaver (a wingless water dragon).

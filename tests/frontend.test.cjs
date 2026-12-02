@@ -53,7 +53,7 @@ test("defaults: every 15 minutes, 5 seconds on screen", async () => {
   const cfg = await page.evaluate(() => window.dragonFlyby.config);
   assert.equal(cfg.interval, 15);
   assert.equal(cfg.duration, 5);
-  assert.equal(cfg.dragon, "random");
+  assert.deepEqual(cfg.dragons, []);
   assert.equal(cfg.unicorn, 5);
 
   await page.clock.runFor(15 * MINUTE - 1000);
@@ -160,7 +160,7 @@ test("fly on load", async () => {
 
 const CAST = {
   dragons: ["shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
-    "hatchling", "rainweaver", "sidedragon", "sidedragondrawing", "reddragon", "reddragondrawing"],
+    "hatchling", "rainweaver", "startail", "startaildrawing", "reddragon", "reddragondrawing"],
   christmas: ["sleigh", "reindeer", "elf", "xmasdragon", "treedragon", "treedragondrawing"],
   australianchristmas: ["kangaroos", "surfing", "cricket", "aircon", "coolreindeer", "floatie", "xmasdragon", "treedragon",
     "treedragondrawing"],
@@ -513,5 +513,23 @@ test("fireworks appear in one spot and fade out", async () => {
   });
   assert.deepEqual(spots[0].slice(0, 2), spots[1].slice(0, 2), "does not travel");
   assert.equal(spots[0][2], "1");
+  await page.close();
+});
+
+test("the Dragons list picks which dragons can appear", async () => {
+  let page = await open("theme=dragons&interval=1&unicorn=0&dragons=ember,startail,nonsense");
+  assert.deepEqual(await page.evaluate(() => window.dragonFlyby.config.dragons), ["ember", "startail"]);
+  const seen = new Set(await visitors(page, 12));
+  assert.deepEqual([...seen].sort(), ["ember", "startail"]);
+  await page.close();
+
+  // The older single "dragon" setting still works for hand-made resource URLs.
+  page = await open("theme=dragons&interval=1&unicorn=0&dragon=moon");
+  assert.deepEqual([...new Set(await visitors(page, 4))], ["moon"]);
+  await page.close();
+
+  // Auto uses the same list outside the holidays.
+  page = await open("theme=auto&interval=1&unicorn=0&dragons=hatchling", { time: new Date("2026-07-04T12:00:00").getTime() });
+  assert.deepEqual([...new Set(await visitors(page, 4))], ["hatchling"]);
   await page.close();
 });

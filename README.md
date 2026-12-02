@@ -2,7 +2,7 @@
 
 Every 15 minutes a dragon swoops across your Home Assistant dashboard. Or, with a theme, Santa's sleigh, a surfing Santa, fireworks, a lion dance, a duck with an umbrella when it rains, or balloons on your birthday. It stays on screen for 5 seconds (configurable up to 10), flies over everything, and doesn't change anything on the dashboard underneath it.
 
-![The eleven dragons](docs/dragons.png)
+![The dragons](docs/dragons.png)
 
 The dragons are original artwork inspired by the films *How to Train Your Dragon* and other children's films with dragons: big wings, big eyes, a cheeky blast of fire or plasma halfway across.
 
@@ -20,6 +20,8 @@ The dragons are original artwork inspired by the films *How to Train Your Dragon
 | Hatchling (`hatchling`) | A baby still half in its eggshell, flapping frantically | A hiccup of smoke |
 | Rain Weaver (`rainweaver`) | Wingless water dragon that swims through the sky, flowing lavender mane | None, it just glides |
 
+Plus Star Tail and the Red Dragon, drawn by the family's children. See [Family dragons](#family-dragons).
+
 ## Themes
 
 Set the `theme` option to swap the dragons for seasonal, weather or Minecraft visitors. They follow the same interval and duration.
@@ -30,8 +32,8 @@ Set the `theme` option to swap the dragons for seasonal, weather or Minecraft vi
 
 | Theme | Who shows up |
 | --- | --- |
-| `christmas` | Santa's sleigh and reindeer fly by ("Ho ho ho!"), a lone reindeer gallops across the sky, a dragon flies by in a Santa hat, an elf walks along the bottom carrying a present. |
-| `australianchristmas` | Christmas in an Aussie summer: Santa's sleigh pulled by hopping kangaroos ("G'day!"), Santa surfing a wave along the bottom, Santa in cricket pads and zinc cream running between the wickets ("Yes! Run!"), Santa cooling off in a deckchair in front of the air conditioner ("Ahhh, bliss!"), a reindeer in sunnies cooling off with a fan, Santa drifting past on a flamingo pool floatie with a cold drink, and the dragon in a Santa hat. |
+| `christmas` | Santa's sleigh and reindeer fly by ("Ho ho ho!"), a lone reindeer gallops across the sky, a dragon flies by in a Santa hat, the Christmas Tree Dragon hops past, an elf walks along the bottom carrying a present. |
+| `australianchristmas` | Christmas in an Aussie summer: Santa's sleigh pulled by hopping kangaroos ("G'day!"), Santa surfing a wave along the bottom, Santa in cricket pads and zinc cream running between the wickets ("Yes! Run!"), Santa cooling off in a deckchair in front of the air conditioner ("Ahhh, bliss!"), a reindeer in sunnies cooling off with a fan, Santa drifting past on a flamingo pool floatie with a cold drink, the dragon in a Santa hat, and the Christmas Tree Dragon. |
 | `halloween` | A witch on her broomstick (with her cat) and a swarm of bats fly by, a ghost floats past ("BOO!"), a skeleton walks and a jack-o'-lantern hops along the bottom. |
 | `easter` | The Easter bunny hops along the bottom with a basket of eggs, a chick in its eggshell waddles past, butterflies flutter by. |
 | `minecraft` | Blocky pixel-art visitors walking along the bottom: Steve with a diamond pickaxe, a creeper that flashes and hisses ("Sssss...", it never explodes), an enderman carrying a grass block that teleports mid-walk, a skeleton archer that fires an arrow, and Denis the dog ("Woof!"). Not part of `auto`. |
@@ -120,6 +122,18 @@ The dates that move each year are calculated, so they stay right with no updates
 
 Untick holidays in `auto_holidays` to leave them out. `weather` and `minecraft` aren't part of `auto`.
 
+## Family dragons
+
+![Family dragons](docs/family.png)
+
+Three dragons were drawn by the family's children. Each comes in two versions: redrawn in the app's style (top), and the original drawing traced into a sticker (bottom).
+
+| Dragon | Where it appears | What it does |
+| --- | --- | --- |
+| Star Tail (`startail`, `startaildrawing`) | `dragons` | Five legs, round spotted wings, a star-tipped tail. Breathes smoky fire. |
+| Red Dragon (`reddragon`, `reddragondrawing`) | `dragons` | Floats past with its yellow balloon, flapping its wings. |
+| Christmas Tree Dragon (`treedragon`, `treedragondrawing`) | `christmas`, `australianchristmas` | Hops along the bottom of the screen. |
+
 ## The unicorn
 
 ![The unicorn](docs/unicorn.png)
@@ -148,7 +162,7 @@ The add-on installs the dragon, then stops. **Seeing "stopped" afterwards is nor
 | `duration_seconds` | `5` | Seconds each visit lasts (1 to 10). |
 | `theme` | `dragons` | Any theme above, or `auto` (follows the calendar). |
 | `unicorn_chance` | `5` | Percent chance (0 to 25) that a unicorn flies by instead of the usual visitor, in every theme. `0` turns it off. |
-| `dragon` | `random` | Optional, hidden under **Show unused optional configuration options**. Picks one dragon for the `dragons` theme (and `auto` outside the holidays): `random` or any dragon key from the table at the top. |
+| `dragons` | all | Which dragons can appear in the `dragons` theme (and `auto` outside the holidays). Each visit picks one of the ticked dragons at random. |
 | `size` | `medium` | `small`, `medium`, `large` or `extralarge`. |
 | `dashboards_only` | `true` | Only show visitors on dashboards, not on Settings or other pages. |
 | `fly_on_load` | `false` | Also send a visitor a few seconds after a dashboard opens. Handy for testing. |
@@ -179,7 +193,7 @@ On Home Assistant Container or Core (no add-ons), install it by hand:
 2. Go to **Settings → Dashboards → ⋮ → Resources → Add resource**.
 3. URL: `/local/dragon-flyby/dragon-flyby.js?interval=15&duration=5`, type **JavaScript module**.
 
-Use the same options in the URL: `interval`, `duration`, `theme`, `dragon`, `unicorn`, `size`, `weather` (an entity id), `holidays` (comma-separated), `birthdays` (JSON), `dashboards` (`1`/`0`) and `onload` (`1`/`0`).
+Use the same options in the URL: `interval`, `duration`, `theme`, `dragons` (comma-separated), `unicorn`, `size`, `weather` (an entity id), `holidays` (comma-separated), `birthdays` (JSON), `dashboards` (`1`/`0`) and `onload` (`1`/`0`).
 
 If your resources are managed in YAML:
 

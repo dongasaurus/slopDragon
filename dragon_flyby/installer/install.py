@@ -34,6 +34,10 @@ FOLDER = "dragon-flyby"
 FILENAME = "dragon-flyby.js"
 URL_PATH = f"/local/{FOLDER}/{FILENAME}"
 MAX_DURATION = 10
+DRAGONS = [
+    "shadow", "spike", "ember", "moon", "boulder", "twinsnout", "fourwing", "sparkstorm", "shimmer",
+    "hatchling", "rainweaver", "startail", "startaildrawing", "reddragon", "reddragondrawing",
+]
 HOLIDAYS = [
     "birthdays", "newyear", "valentines", "stpatricks", "lunarnewyear", "diwali",
     "eid", "diadelosmuertos", "easter", "halloween", "christmas",
@@ -45,7 +49,7 @@ DEFAULTS = {
     "duration_seconds": 5,
     "theme": "dragons",
     "unicorn_chance": 5,
-    "dragon": "random",
+    "dragons": list(DRAGONS),
     "size": "medium",
     "dashboards_only": True,
     "fly_on_load": False,
@@ -77,8 +81,8 @@ def load_options() -> dict:
     options["interval_minutes"] = max(1, int(options["interval_minutes"]))
     options["duration_seconds"] = min(MAX_DURATION, max(1, float(options["duration_seconds"])))
     options["unicorn_chance"] = min(25, max(0, int(options["unicorn_chance"])))
-    # "dragon" is optional in the add-on settings and may be missing or null.
-    options["dragon"] = options.get("dragon") or "random"
+    # Dragons that may appear. None ticked means all of them.
+    options["dragons"] = [d for d in options.get("dragons") or [] if d in DRAGONS]
     options["weather_entity"] = str(options.get("weather_entity") or "auto").strip() or "auto"
     options["auto_holidays"] = [h for h in options.get("auto_holidays") or [] if h in HOLIDAYS]
     options["birthdays"] = clean_birthdays(options.get("birthdays"))
@@ -115,13 +119,14 @@ def resource_url(options: dict, digest: str) -> str:
         "duration": int(duration) if float(duration).is_integer() else duration,
         "theme": options["theme"],
         "unicorn": options["unicorn_chance"],
-        "dragon": options["dragon"],
         "size": options["size"],
         "dashboards": int(bool(options["dashboards_only"])),
         "onload": int(bool(options["fly_on_load"])),
         "weather": options["weather_entity"],
         "holidays": ",".join(options["auto_holidays"]),
     }
+    if options["dragons"] and set(options["dragons"]) != set(DRAGONS):
+        query["dragons"] = ",".join(options["dragons"])
     if options["birthdays"]:
         query["birthdays"] = json.dumps(options["birthdays"], separators=(",", ":"), ensure_ascii=False)
     query["v"] = digest

@@ -22,7 +22,7 @@
  *               minecraft | weather | newyear | lunarnewyear | valentines |
  *               stpatricks | diadelosmuertos | diwali | eid | birthdays |
  *               auto                                          (default dragons)
- *   dragon      random or one dragon (see DRAGONS)            (default random)
+ *   dragons     comma-separated dragons that may appear       (default all)
  *   unicorn     % chance a unicorn comes instead, 0 to 25     (default 5)
  *   size        small | medium | large | extralarge           (default medium)
  *   weather     weather entity for the weather theme, or auto (default auto)
@@ -159,12 +159,12 @@ const DRAGONS = {
     glow: "rgba(150, 210, 255, 0.5)",
   },
   // Drawn by the family's children (see "Family dragons" further down).
-  sidedragon: {
-    name: "Side-on Dragon", art: () => familySideSvg(), vb: [0, -24, 340, 190], scale: 1.05,
+  startail: {
+    name: "Star Tail", art: () => familySideSvg(), vb: [0, -24, 340, 190], scale: 1.05,
     cycle: 0.45, tilt: 14, line: "#3e3760", css: "family", event: { max: 1.2, share: 0.3 },
   },
-  sidedragondrawing: {
-    name: "Side-on Dragon (the drawing)", art: () => kidSvg("sideon", "kid-glide"), vb: [0, 0, 615, 432],
+  startaildrawing: {
+    name: "Star Tail (the drawing)", art: () => kidSvg("sideon", "kid-glide"), vb: [0, 0, 615, 432],
     cycle: 0.45, tilt: 14, line: "none", css: "family",
   },
   reddragon: {
@@ -202,7 +202,10 @@ function readConfig(url) {
     interval: num("interval", 15, 0.25, 1440), // minutes
     duration: num("duration", DEFAULT_DURATION_S, 1, MAX_DURATION_S), // seconds
     theme: pick("theme", "dragons", [...THEMES, "auto"]),
-    dragon: pick("dragon", "random", ["random", ...Object.keys(DRAGONS)]),
+    // Dragons that may appear; empty means all of them. "dragon" is the older
+    // single-dragon setting, still understood.
+    dragons: (params.get("dragons") ?? (params.get("dragon") === "random" ? "" : params.get("dragon") ?? ""))
+      .split(",").map((k) => k.trim().toLowerCase()).filter((k) => DRAGONS[k]),
     unicorn: num("unicorn", 5, 0, 25), // percent
     size: pick("size", "medium", Object.keys(SIZES)),
     weather: (params.get("weather") || "").trim() || "auto",
@@ -3052,7 +3055,7 @@ function createFlyby(cfg) {
         theme = "dragons";
       }
     }
-    if (theme === "dragons" && cfg.dragon !== "random") return { key: cfg.dragon, theme };
+    if (theme === "dragons" && cfg.dragons.length) cast = [...cfg.dragons];
     cast ??= Object.keys(ACTORS).filter((k) => [].concat(ACTORS[k].theme).includes(theme));
     const fresh = cast.filter((k) => k !== lastKey);
     const choices = fresh.length ? fresh : cast;

@@ -125,18 +125,18 @@ class InstallerTest(unittest.TestCase):
         self.assertIn("interval=15", res["url"])
         self.assertIn("duration=5", res["url"])
         self.assertIn("theme=dragons", res["url"])
-        self.assertIn("dragon=random", res["url"])
+        self.assertNotIn("dragons=", res["url"])  # all dragons
 
     def test_changed_options_update_the_same_resource(self) -> None:
         self.run_with()
         first_id = self.ha.resources[0]["id"]
-        self.run_with(interval_minutes=30, theme="christmas", dragon="ember", size="large")
+        self.run_with(interval_minutes=30, theme="christmas", dragons=["ember"], size="large")
         self.assertEqual(len(self.ha.resources), 1)
         res = self.ha.resources[0]
         self.assertEqual(res["id"], first_id)
         self.assertIn("interval=30", res["url"])
         self.assertIn("theme=christmas", res["url"])
-        self.assertIn("dragon=ember", res["url"])
+        self.assertIn("dragons=ember", res["url"])
         self.assertIn("size=large", res["url"])
 
     def test_australian_christmas_theme_is_passed_through(self) -> None:
@@ -194,14 +194,16 @@ class InstallerTest(unittest.TestCase):
         self.run_with(unicorn_chance=60)
         self.assertIn("unicorn=25&", self.ha.resources[0]["url"])
 
-    def test_optional_dragon_defaults_to_random(self) -> None:
-        options = {k: v for k, v in install.DEFAULTS.items() if k != "dragon"}
-        self.options.write_text(json.dumps(options))
-        self.assertEqual(install.main(), 0)
-        self.assertIn("dragon=random", self.ha.resources[0]["url"])
-        self.run_with(dragon="ember", size="extralarge")
-        self.assertIn("dragon=ember", self.ha.resources[0]["url"])
-        self.assertIn("size=extralarge", self.ha.resources[0]["url"])
+    def test_dragons_list_picks_which_dragons_appear(self) -> None:
+        self.run_with(dragons=["ember", "startail", "not-a-dragon"], size="extralarge")
+        query = parse_qs(urlsplit(self.ha.resources[0]["url"]).query)
+        self.assertEqual(query["dragons"], ["ember,startail"])
+        self.assertEqual(query["size"], ["extralarge"])
+        # All ticked, none ticked, or an old saved "dragon" setting: every dragon.
+        for options in ({"dragons": list(install.DRAGONS)}, {"dragons": []}, {"dragon": "ember"}):
+            self.run_with(**options)
+            self.assertNotIn("dragons=", self.ha.resources[0]["url"])
+            self.assertNotIn("dragon=", self.ha.resources[0]["url"])
 
     def test_weather_holidays_and_birthdays_are_passed(self) -> None:
         self.run_with(
@@ -237,12 +239,14 @@ class InstallerTest(unittest.TestCase):
 
     def test_addon_schema_matches_installer_defaults(self) -> None:
         text = (ADDON / "config.yaml").read_text()
-        self.assertIn("  dragon: list(random|shadow|spike|ember|moon|boulder|twinsnout|fourwing|sparkstorm|shimmer|hatchling|rainweaver|sidedragon|sidedragondrawing|reddragon|reddragondrawing)?\n", text)
+        self.assertIn('    - "list(' + "|".join(install.DRAGONS) + ')"\n', text)
+        for dragon in install.DRAGONS:
+            self.assertIn(f"    - {dragon}\n", text)
         self.assertIn("  birthdays: []\n", text)
         for holiday in install.HOLIDAYS:
             self.assertIn(f"    - {holiday}\n", text)
         for key, value in install.DEFAULTS.items():
-            if key == "dragon" or isinstance(value, list):  # optional, or checked above
+            if isinstance(value, list):  # checked above
                 continue
             expected = str(value).lower() if isinstance(value, bool) else str(value)
             self.assertIn(f"  {key}: {expected}\n", text)
